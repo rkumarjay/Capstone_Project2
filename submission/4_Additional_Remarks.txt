@@ -1,0 +1,7 @@
+TrustLine is a multi-agent banking support assistant: a Classifier Agent labels each message (Positive Feedback / Negative Feedback / Query) and a LangGraph state machine routes it to the Feedback Handler (thank-you, or a new 6-digit ticket in support_tickets) or the Query Handler (ticket status from the database). LLM: Anthropic Claude (claude-opus-5); database: SQLite; UI: Streamlit.
+
+Core design: the LLM never decides a fact. Ticket numbers come from a regex and the database; statuses from a SELECT. Any reply that drops or alters them is replaced by the brief's exact template.
+
+Results (live run): classification 33/33, routing success 33/33 (verified in the database, not the wording), QAEvalChain 10/10, empathy/clarity/policy 4.1/4.9/5.0 out of 5; a negative control confirms wrong replies are rejected; 50 unit tests pass.
+
+The notebook is self-contained: it writes every module with %%writefile, seeds the database and runs all steps with saved outputs. Without ANTHROPIC_API_KEY everything except QAEvalChain still runs on a rule-based classifier. UI: streamlit run app.py.

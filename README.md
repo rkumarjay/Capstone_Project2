@@ -141,8 +141,8 @@ The graph earns its place for three other reasons:
 - it is the same shape as the agentic capstone, so the projects read alike.
 
 Two alternatives were considered and are worth naming, because either could be
-revisited without touching the agents (written up at length in
-`../Capstone_Project3/docs/decision-log.md`):
+revisited without touching the agents (written up at length in the companion
+project's [decision log](https://github.com/rkumarjay/Capstone_Project3/blob/main/docs/decision-log.md)):
 
 | approach | why not, here |
 |---|---|
